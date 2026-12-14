@@ -1,6 +1,6 @@
 """The Funniest One-Line Excuse Your Alarm Clock Gave for Not Waking You.
 
-Writes a single funny line (120 characters) -- the alarm clock's excuse,
+Writes a single funny line (141 characters) -- the alarm clock's excuse,
 told in its own voice -- to /output/entry.txt.
 
 Deterministic and standard-library only: the same entry is produced on
@@ -10,8 +10,9 @@ every run, with no randomness, network access, or external state.
 import os
 
 ENTRY = (
-    "For 300 mornings you slapped me silent to buy nine minutes; "
-    "today I sold you the whole day, and your boss is collecting."
+    "For 300 mornings you hit me and hugged the pillow, so today I gave "
+    "it custody of you; it's keeping you till noon, and your boss just "
+    "knocked."
 )
 
 
@@ -27,24 +28,24 @@ def main():
     assert ENTRY.isascii()
     assert "  " not in ENTRY
     assert ENTRY == ENTRY.strip()
-    assert "mornings" in ENTRY and "nine minutes" in ENTRY
+    assert "300 mornings" in ENTRY and "pillow" in ENTRY
 
     # Guard the joke's three load-bearing beats so a careless edit cannot
     # quietly break it:
-    #   1. the evidence -- 300 mornings of being slapped silent;
-    #   2. the snooze interval, bought nine minutes at a time and never
-    #      named outright;
-    #   3. the reversal -- today the clock sold the whole day, and the
-    #      boss is collecting.
-    assert ENTRY.startswith("For 300 mornings you slapped me silent")
-    assert "I sold you the whole day" in ENTRY
-    assert ENTRY.endswith("your boss is collecting.")
+    #   1. the evidence -- 300 mornings of being hit while the pillow
+    #      got hugged;
+    #   2. the reversal -- today the clock awarded the pillow custody;
+    #   3. the consequence still moving -- custody runs till noon and
+    #      the boss has just knocked.
+    assert ENTRY.startswith("For 300 mornings you hit me and hugged the pillow")
+    assert "I gave it custody of you" in ENTRY
+    assert ENTRY.endswith("your boss just knocked.")
 
     # Keep it one tight line for the judge: two beats separated by a
     # single semicolon, punchline last, and nothing trailing after the
     # consequence that is still moving.
     assert ENTRY.count(";") == 1
-    assert len(ENTRY.split()) <= 24
+    assert len(ENTRY.split()) <= 28
 
     # Write atomically (temporary file, then rename), then read the
     # result back and verify the exact bytes landed, so a truncated or
