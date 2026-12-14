@@ -29,9 +29,17 @@ def main():
     # after the consequence that is still moving.
     assert ENTRY.count(";") == 1
     assert len(ENTRY.split()) <= 24
+    # Write atomically, then read back and verify the exact bytes landed,
+    # so a truncated or re-encoded entry can never pass silently.
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+    tmp_path = "/output/entry.txt.tmp"
+    with open(tmp_path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(ENTRY)
+    os.replace(tmp_path, "/output/entry.txt")
+    with open("/output/entry.txt", encoding="utf-8") as fh:
+        written = fh.read()
+    if written != ENTRY:
+        raise SystemExit("entry.txt readback mismatch")
 
 
 if __name__ == "__main__":
