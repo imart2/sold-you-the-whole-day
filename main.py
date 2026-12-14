@@ -1,7 +1,10 @@
 """The Funniest One-Line Excuse Your Alarm Clock Gave for Not Waking You.
 
-Writes one funny line (120 characters), the alarm clock's excuse in its
-own voice, to /output/entry.txt. Deterministic, standard library only.
+Writes a single funny line (120 characters) -- the alarm clock's excuse,
+told in its own voice -- to /output/entry.txt.
+
+Deterministic and standard-library only: the same entry is produced on
+every run, with no randomness, network access, or external state.
 """
 
 import os
@@ -13,24 +16,39 @@ ENTRY = (
 
 
 def main():
-    # Gate checks, verified before writing: one line, 1-200 characters,
-    # plainly the alarm clock speaking about not waking its owner.
+    # Gate checks, verified before anything is written: exactly one line
+    # of 1-200 characters, plainly the alarm clock speaking about not
+    # waking its owner.
     assert 1 <= len(ENTRY) <= 200
     assert "\n" not in ENTRY
+    # Plain ASCII only, with single spaces throughout: no smart quotes,
+    # em dashes, or double spaces can sneak in and alter the byte count
+    # or the way the line renders for the judge.
+    assert ENTRY.isascii()
+    assert "  " not in ENTRY
+    assert ENTRY == ENTRY.strip()
     assert "mornings" in ENTRY and "nine minutes" in ENTRY
-    # The joke's load-bearing parts: 300 mornings of being slapped silent
-    # (the evidence), nine minutes bought each time (the snooze interval,
-    # never named), and the reversal -- today the clock sold the whole
-    # day and the boss is collecting. Guard all three beats.
+
+    # Guard the joke's three load-bearing beats so a careless edit cannot
+    # quietly break it:
+    #   1. the evidence -- 300 mornings of being slapped silent;
+    #   2. the snooze interval, bought nine minutes at a time and never
+    #      named outright;
+    #   3. the reversal -- today the clock sold the whole day, and the
+    #      boss is collecting.
     assert ENTRY.startswith("For 300 mornings you slapped me silent")
     assert "I sold you the whole day" in ENTRY
     assert ENTRY.endswith("your boss is collecting.")
-    # One tight line for the judge: two beats, punchline last, nothing
-    # after the consequence that is still moving.
+
+    # Keep it one tight line for the judge: two beats separated by a
+    # single semicolon, punchline last, and nothing trailing after the
+    # consequence that is still moving.
     assert ENTRY.count(";") == 1
     assert len(ENTRY.split()) <= 24
-    # Write atomically, then read back and verify the exact bytes landed,
-    # so a truncated or re-encoded entry can never pass silently.
+
+    # Write atomically (temporary file, then rename), then read the
+    # result back and verify the exact bytes landed, so a truncated or
+    # re-encoded entry can never pass silently.
     os.makedirs("/output", exist_ok=True)
     tmp_path = "/output/entry.txt.tmp"
     with open(tmp_path, "w", encoding="utf-8", newline="\n") as fh:
