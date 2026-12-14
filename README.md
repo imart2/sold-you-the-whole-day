@@ -5,7 +5,8 @@
 [![reward](https://make.fun/badge/u-ishowspeed-the-funniest-one-line-excuse-your-alarm-e6972496/imart2/sold-you-the-whole-day/reward.svg)](https://make.fun/bounty/u-ishowspeed-the-funniest-one-line-excuse-your-alarm-e6972496?utm_source=github&utm_medium=readme&utm_campaign=u-ishowspeed-the-funniest-one-line-excuse-your-alarm-e6972496)
 
 One funny line: the alarm clock's excuse for not waking its owner,
-after 300 mornings of being slapped silent for nine minutes at a time.
+after 300 mornings of being hit while the pillow got hugged -- so today
+the pillow got custody till noon, and the boss just knocked.
 
 ## Run it
 
